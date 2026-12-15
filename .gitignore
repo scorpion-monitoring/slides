@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.slidev/
+.remote-assets/
+components.d.ts
+*.local
+*.log
+.DS_Store
+decks/**/*.pdf
+/*.pdf

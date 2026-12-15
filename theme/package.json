@@ -10,6 +10,7 @@
     "colorSchema": "both",
     "defaults": {
       "favicon": "data:,",
+      "preloadImages": false,
       "fonts": {
         "provider": "none"
       }

@@ -12,6 +12,7 @@ The idea comes from [EduSlides](https://github.com/EduBricksHub/EduSlides) (CC B
 
 ```text
 slides/<topic>/*.md       shared slides, the only home of reusable content
+slides/screenshots/       screenshots for shared slides, as <name>.light.png and <name>.dark.png
 decks/<deck-id>/
   slides.md               deck entry: metadata + a list of `src:` imports
   custom/*.md             slides only this deck needs (title, event, agenda)
@@ -93,7 +94,7 @@ Checked with `@slidev/cli` 53.4.0:
 
 - **Broken imports are silent.** A `src:` to a missing file, or a `#n` beyond the last slide, drops the slide; the build prints no warning and exits 0. `pnpm check` catches both. It cannot catch a `#n` that points to the wrong slide after a shared file was reordered, so search the decks for the path before you reorder or split one.
 - Frontmatter next to `src:` overrides the imported slide's frontmatter (for example `layout`). Use this for small per-deck changes.
-- Relative image paths in a shared slide resolve from that slide's file, so images can sit beside it.
+- Relative image paths in a shared slide resolve from that slide's file, so a slide shows a screenshot with `../screenshots/<name>.light.png`. Slidev's image preloading ignores this and requests files that do not exist, which breaks the slide previews; the theme turns it off (`preloadImages: false`), and a new theme must do the same.
 - Build decks one at a time with explicit `--out` and `--base`. Passing several `slides.md` entries to one `slidev build` nests the output inside the first deck's folder.
 - `--out` is resolved from the deck's folder, not the working directory, so pass an absolute path.
 - **Speaker notes are published** in the built JavaScript. This is intended: notes are public here, so do not pass `--without-notes`, and write notes accordingly.

@@ -10,7 +10,7 @@ import { createPagesServer } from '../scripts/lib/pages-server.mjs'
 import { DIST, ROOT, siteBase, siteRepository } from '../scripts/lib/site.mjs'
 
 const base = siteBase()
-const { decks } = await loadValidDecks()
+const { decks, sharedSlides } = await loadValidDecks()
 let browser, origin, server
 
 before(async () => {
@@ -68,6 +68,11 @@ test('a deck is put together and handed to GitHub', async (t) => {
   const { page, faults } = await open(t, '')
   const button = (name) => page.getByRole('button', { name, exact: true })
   await page.getByRole('link', { name: 'Create a deck' }).click()
+
+  // Every shared slide has an image. A missing one is also a fault below, but only once it is visible.
+  const images = await page.locator('.slide-images img').evaluateAll((all) => all.map((image) => image.src))
+  assert.equal(images.length, sharedSlides.flatMap(({ titles }) => titles).length)
+  for (const image of images) assert.equal((await page.request.get(image)).status(), 200, image)
 
   // Nothing filled in: no GitHub page, and the focus goes to what is missing.
   await button('Open on GitHub').click()

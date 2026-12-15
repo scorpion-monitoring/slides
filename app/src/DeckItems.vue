@@ -1,6 +1,7 @@
 <script setup>
 // The slides of the draft in order: move, remove, and write the slides of this deck's own.
 import { nextTick, ref, useTemplateRef } from 'vue'
+import SlideImages from './SlideImages.vue'
 
 const items = defineModel({ type: Array, required: true })
 const props = defineProps({
@@ -60,9 +61,7 @@ defineExpose({ edit: (index) => focus(index, 'input, textarea') })
         </span>
       </div>
 
-      <ul v-if="item.type === 'shared'" class="titles">
-        <li v-for="(title, n) in titlesOf(item.path)" :key="n">{{ title }}</li>
-      </ul>
+      <SlideImages v-if="item.type === 'shared'" :path="item.path" :titles="titlesOf(item.path)" />
       <template v-else-if="item.type === 'custom'">
         <label>
           Slide title

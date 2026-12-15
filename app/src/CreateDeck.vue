@@ -4,6 +4,7 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { decks, facetLabels, repository, sharedSlides } from 'virtual:decks'
 import DeckItems from './DeckItems.vue'
 import PageFrame from './PageFrame.vue'
+import SlideImages from './SlideImages.vue'
 import { deckFile, draftProblems, githubLink, suggestId } from './deck-file.js'
 import { emptyDraft, restoreDraft } from './draft.js'
 
@@ -138,20 +139,20 @@ function startOver() {
             <h2 id="slides-heading">1. Choose slides</h2>
             <section v-for="group in groups" :key="group.folder" :aria-label="group.label">
               <h3>{{ group.label }}</h3>
-              <ul class="catalogue">
+              <ul class="catalogue with-images">
                 <li v-for="slide in group.slides" :key="slide.path">
-                  <ul class="titles">
-                    <li v-for="(title, n) in slide.titles" :key="n">{{ title }}</li>
-                  </ul>
-                  <span v-if="used.has(slide.path)" class="kind">In your deck</span>
-                  <button
-                    type="button"
-                    class="button secondary"
-                    :aria-label="`Add ${slide.titles[0]}`"
-                    @click="add({ type: 'shared', path: slide.path })"
-                  >
-                    Add
-                  </button>
+                  <SlideImages :path="slide.path" :titles="slide.titles" />
+                  <div class="add">
+                    <span v-if="used.has(slide.path)" class="kind">In your deck</span>
+                    <button
+                      type="button"
+                      class="button secondary"
+                      :aria-label="`Add ${slide.titles[0]}`"
+                      @click="add({ type: 'shared', path: slide.path })"
+                    >
+                      Add
+                    </button>
+                  </div>
                 </li>
               </ul>
             </section>

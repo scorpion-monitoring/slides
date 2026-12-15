@@ -6,7 +6,7 @@ Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v
 
 ## Slides
 
-"Shot" means a knowledge base screenshot, in a light and a dark version in `slides/screenshots/`.
+"Shot" means a screenshot, in a light and a dark version in `slides/screenshots/`.
 
 | Topic | File in `slides/` | Message |
 |---|---|---|
@@ -24,7 +24,8 @@ Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v
 | Analytics and reporting | `analytics/dashboard.md` | See how a service develops (shot) |
 | | `analytics/reading-the-numbers.md` | What change, average and volatility mean |
 | | `analytics/export.md` | Take the numbers with you |
-| | `analytics/impact.md` | The figures of one consortium |
+| | `analytics/impact.md` | The figures of one consortium (shot) |
+| | `analytics/impact-table.md` | The yearly table (shot); alternative to `impact-example.md` |
 | | `analytics/impact-headline.md` | From monthly values to one yearly figure |
 | | `analytics/impact-example.md` | An example table with invented figures |
 | | `analytics/impact-gaps.md` | What makes a service count |
@@ -41,8 +42,8 @@ Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v
 ## Left to do
 
 - Fine-tune wording and emphasis.
-- Take a screenshot of the Impact page with sample data; the knowledge base has none.
-- Replace the screenshots if their generated names (such as "awf9be4442") distract. The test instance has nicer sample data.
+
+The screenshots show Scorpion `v0.22.0` with its demo data (`scorpion seed --demo`), extended by a second KPI set, headline KPIs, more months and two accounts.
 
 ## Check again when
 

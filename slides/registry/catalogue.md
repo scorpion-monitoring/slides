@@ -10,8 +10,8 @@
 
 </div>
 <div>
-<img src="../screenshots/catalogue.light.png" alt="The catalogue filtered by stage, with the number of services per consortium" class="dark:hidden" />
-<img src="../screenshots/catalogue.dark.png" alt="The catalogue filtered by stage, with the number of services per consortium" class="hidden dark:block" />
+<img src="../screenshots/catalogue.light.png" alt="The catalogue with the filter list for the stage, which shows the number of services per stage" class="dark:hidden" />
+<img src="../screenshots/catalogue.dark.png" alt="The catalogue with the filter list for the stage, which shows the number of services per stage" class="hidden dark:block" />
 </div>
 </div>
 

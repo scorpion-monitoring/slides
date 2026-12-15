@@ -20,6 +20,6 @@ Members maintain the provider's services and report their KPI values.
 <!--
 Membership is the key to everything a provider does: without it you can read services but not change them.
 If the organisation has managers, they can decide. Administrators can always decide.
-Consortia do not take members.
-Source: https://scorpion-monitoring.github.io/knowledgebase/user/journeys/j05-request-membership/ (checked for v0.20.0)
+People can join a consortium in the same way, but that gives them no rights on its services.
+Source: https://scorpion-monitoring.github.io/knowledgebase/user/journeys/j05-request-membership/ and https://scorpion-monitoring.github.io/knowledgebase/modules/registry-organisations/admin/organisation-types/ (checked for v0.20.0)
 -->

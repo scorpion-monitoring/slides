@@ -1,0 +1,23 @@
+/* Colours of Scorpion's `scorpionlight` and `scorpiondark` themes.
+   Source: scorpion repository, apps/web/src/app.css. */
+:root {
+  --sc-bg: #f4f8fc;
+  --sc-surface: #e3edf7;
+  --sc-border: #d0e1f2;
+  --sc-text: #0f172a;
+  --sc-muted: #475569;
+  --sc-primary: #006da8;
+  --sc-primary-text: #ffffff;
+  --sc-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+.dark {
+  --sc-bg: #070c1e;
+  --sc-surface: #0e1738;
+  --sc-border: #192653;
+  --sc-text: #e2e8f0;
+  --sc-muted: #94a3b8;
+  --sc-primary: #00e5ff;
+  --sc-primary-text: #070c1e;
+}

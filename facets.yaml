@@ -1,0 +1,14 @@
+# The allowed values of the list facets on the landing page: id -> label.
+# A deck may only use ids listed here (`pnpm check`). The date facet comes from each deck's `date`.
+audience:
+  service-provider: Service providers
+  consortium: Consortia
+  administrator: Administrators
+  developer: Developers
+topics:
+  introduction: Introduction
+  service-registry: Service registry
+  kpi-submission: KPI submission
+  analytics: Analytics and reporting
+  operations: Operations
+  architecture: Architecture and API

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found – Scorpion slide decks</title>
+    <script>
+      // Decks use hash routing. Send /<deck>/5 and /<deck>/presenter/5 to /<deck>/#/5 and /<deck>/#/presenter/5.
+      const base = '%BASE_URL%'
+      const path = location.pathname
+      const match = path.startsWith(base) && path.slice(base.length).match(/^([a-z0-9-]+)\/((?:presenter\/)?\d+)\/?$/)
+      if (match) location.replace(base + match[1] + '/#/' + match[2] + location.search)
+    </script>
+    <style>
+      body {
+        margin: 20vh auto;
+        max-width: 30rem;
+        padding: 0 1rem;
+        font-family: system-ui, sans-serif;
+        color: #0f172a;
+        background: #f4f8fc;
+      }
+      a {
+        color: #006da8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p>This slide deck or page does not exist. <a href="%BASE_URL%">See all slide decks</a></p>
+  </body>
+</html>

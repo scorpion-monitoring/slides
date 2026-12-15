@@ -1,0 +1,58 @@
+:root {
+  --slidev-theme-primary: var(--sc-primary);
+  --slidev-code-font-family: var(--sc-mono);
+}
+
+.slidev-layout {
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font-family: var(--sc-font);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.slidev-layout h1 {
+  color: var(--sc-primary);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.slidev-layout h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  padding-left: 1.25rem;
+}
+
+.slidev-layout.two-cols-header,
+.slidev-layout.two-columns {
+  column-gap: 2rem;
+}
+
+.slidev-layout li {
+  margin: 0.4rem 0;
+}
+
+.slidev-layout a {
+  color: var(--sc-primary);
+}
+
+.slidev-layout.cover,
+.slidev-layout.intro,
+.slidev-layout.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.intro h1,
+.slidev-layout.section h1 {
+  font-size: 3.5rem;
+}

@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font: 1rem/1.5 var(--sc-font);
+}
+
+#app {
+  max-width: 75rem;
+  margin: auto;
+  padding: 2rem 1.25rem;
+}
+
+a {
+  color: var(--sc-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sc-primary);
+  outline-offset: 2px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.page-header img {
+  height: 4rem;
+}
+
+.page-header h1,
+.page-header p {
+  margin: 0;
+}
+
+.page-header p,
+.meta,
+.count {
+  color: var(--sc-muted);
+}
+
+.dark .light-only,
+:root:not(.dark) .dark-only {
+  display: none;
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 48rem) {
+  main {
+    grid-template-columns: 16rem 1fr;
+  }
+}
+
+.filters {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.filters fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend,
+.search {
+  font-weight: 600;
+}
+
+.filters fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.filters .empty {
+  color: var(--sc-muted);
+}
+
+.filters input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--sc-primary);
+}
+
+.count {
+  margin-left: auto;
+}
+
+.search input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--sc-muted);
+  border-radius: 0.4rem;
+  background: var(--sc-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.filters button {
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--sc-primary);
+  color: var(--sc-primary-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[role='status'] {
+  margin-top: 0;
+}
+
+.cards,
+.tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.cards > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.6rem;
+}
+
+.cards > li:hover {
+  border-color: var(--sc-primary);
+}
+
+.cards h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* The whole card opens the deck. */
+.cards h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags li {
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--sc-surface);
+  font-size: 0.85rem;
+}
+
+.meta {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sc-border);
+}

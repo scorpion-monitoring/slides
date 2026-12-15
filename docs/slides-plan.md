@@ -2,7 +2,7 @@
 
 Status: 2026-12-15. The slides below are first drafts, to be adapted and fine-tuned. This plan covers the shared slides in `slides/`. The deck `consortium-onboarding` uses some of them.
 
-Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v0.20.0`) where the speaker notes say so. Each slide's notes name its source.
+Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v0.20.0`) where the speaker notes say so. Each slide's notes name its source. What the slides say about several KPI sets per service needs `v0.23.0`.
 
 ## Slides
 
@@ -38,7 +38,7 @@ Facts were checked against Scorpion `v0.22.0`, or against the knowledge base (`v
 | | `srp/provider-checklist.md` | What a de.NBI provider does; replaces `registry/provider-checklist.md` |
 | | `srp/who-owns-what.md` | Which data to change where |
 | | `srp/status.md` | Only approved data reaches Scorpion |
-| | `srp/categories.md` | SRP categories give the KPI set |
+| | `srp/categories.md` | SRP categories give the KPI sets |
 | | `srp/set-up.md` | Set up the sync (administrators) |
 | | `srp/matching.md` | Match records and services (administrators) |
 | | `srp/run-reports.md` | What a run reports, and who fixes it (administrators) |
@@ -55,6 +55,6 @@ The screenshots show Scorpion `v0.22.0` with its demo data (`scorpion seed --dem
 
 ## Check again when
 
-- A release supports several KPI sets per service (ADR-0063, in development): `kpi/indicators-and-sets.md`, `registry/register-service.md`, `srp/categories.md`.
+- The SRP says which category of a service is the main one (planned in ADR-0063): `srp/categories.md`, `srp/who-owns-what.md`, `srp/provider-checklist.md`.
 - The knowledge base publishes journeys J09 to J13: the notes can then link to them.
 - The final theme arrives: all slides with a screenshot or diagram.

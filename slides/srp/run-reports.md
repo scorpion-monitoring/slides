@@ -5,7 +5,7 @@
 | Not matched yet | Does nothing | Administrator |
 | Unknown institute | Keeps the provider | Administrator |
 | Unknown centre | Keeps the consortium | Administrator |
-| No mapped category | Keeps the KPI set | Administrator or SRP |
+| No mapped category | Keeps the KPI sets | Administrator or SRP |
 | Several licences | Uses the first one | SRP coordinators |
 | Logo or field refused | Leaves it out | Service provider, in the SRP |
 

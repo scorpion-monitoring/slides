@@ -72,7 +72,7 @@
 
 <!--
 The list below each category shows its mandatory indicators.
-Choose the category that fits the service; it decides which indicators the service reports.
+Choose every category that fits the service: it reports the indicators of all of them.
 Citations are mandatory in five of the seven categories. Recommended and optional indicators are on the slide of each category.
 Source: the KPI catalogue of the de.NBI instance as RIMO JSON-LD, supplied on 2026-12-15. Check it again before a talk; administrators can change the sets.
 The file has no definitions of the categories; the descriptions are our own.

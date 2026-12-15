@@ -17,6 +17,6 @@
 
 <!--
 Best for a few values once a month. Only the current and past months can be reported.
-In the screenshot, the duration has the wrong format, and the message says which one to use.
+In the screenshot, the uptime is above 100 percent, and the message names the limit.
 Source: https://github.com/scorpion-monitoring/scorpion/blob/v0.22.0/modules/kpi-ingestion/README.md (checked for v0.22.0)
 -->

@@ -70,11 +70,11 @@ src: ../../slides/kpi/submit-form.md
 ---
 
 ---
-src: ../../slides/kpi/submit-api.md
+src: ../../slides/kpi/submit-file.md
 ---
 
 ---
-src: ../../slides/kpi/submit-file.md
+src: ../../slides/kpi/submit-api.md
 ---
 
 ---

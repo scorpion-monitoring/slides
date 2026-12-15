@@ -3,7 +3,7 @@
 | Service | Headline KPI | Combined by | Year | Months with values |
 |---|---|---|---|---|
 | Sequence search | Searches | Sum | 48,000 | 12 of 12 |
-| Web portal | Action per Visit | Average | 5.25 | 12 of 12 |
+| Web portal | Actions per visit | Average | 5.25 | 12 of 12 |
 | Training portal | Visitors | Sum | 2,700 | 9 of 12 |
 | Image viewer | Downloads | Sum | No yearly figure | 0 of 12 |
 

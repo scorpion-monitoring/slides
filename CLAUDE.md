@@ -18,8 +18,10 @@ decks/<deck-id>/
 facets.yaml               allowed audience and topic values with their labels
 theme/                    placeholder Scorpion theme, used by every deck (see "Theme")
 branding/                 Scorpion colours and logos, used by the theme and the landing page
-app/                      landing page (Vue + Vite); src/search.js is the faceted search, without DOM
-scripts/                  check, build, preview; lib/decks.mjs reads and validates all decks
+app/                      landing page (Vue + Vite); index.html finds decks, create/ is the "Create a deck"
+                          page; src/search.js, src/deck-file.js and src/draft.js have no DOM
+scripts/                  check, build, preview; lib/decks.mjs reads and validates all decks,
+                          lib/deck-rules.mjs has the metadata rules it shares with the landing page
 tests/                    *.test.mjs unit tests, *.site.mjs browser tests of the built site
 ```
 
@@ -58,6 +60,22 @@ event: …                       # optional, shown on the card, not a facet
 There is usually one deck per event, and all decks are in English, so neither is a facet.
 
 Audience and topic values must be listed in `facets.yaml`; `pnpm check` and the build reject others. The landing page only offers values that some deck uses.
+
+A title must not contain `{{` or HTML tags: Slidev renders it as Markdown and Vue for the slide overview, and the build breaks.
+
+### The "Create a deck" page
+
+`<base>/create/` lets people who do not know Slidev pick shared slides, add simple slides of their own and fill in the metadata. It then opens GitHub's page for a new file with `slides.md` filled in, and they propose it as a pull request. There is no backend. It only creates decks; editing one means editing its Markdown.
+
+- It offers whole files from `slides/`, never `#n` ranges, because those point to the wrong slide after a file is reordered. Put a slide that should be selectable alone in its own file.
+- The repository comes from `SITE_REPOSITORY` (default: this one); CI sets it.
+- `scripts/lib/previews.mjs` renders the images of the shared slides with Chromium and the real theme, so `pnpm build` needs Chromium. It takes pictures of a built deck, not `slidev export`, which sometimes exported an error message instead of the diagram slide. They are cached in `.previews/`. In development they are rendered when the page is first opened; without Chromium the page shows titles only.
+- Links longer than the limit in `deck-file.js` carry only the file name, and the page asks people to paste the text.
+- `create` is therefore not allowed as a deck id.
+
+### Placeholder slides
+
+`placeholder: true` in a slide's frontmatter marks a slide that someone still has to write. The deck generator creates such slides. `pnpm check` fails on them, so CI stops the pull request; `pnpm dev` and `pnpm build` accept them. Replace the slide and remove the key.
 
 ### Theme
 
@@ -98,7 +116,7 @@ SITE_BASE=/slides/ pnpm test:site           # browser tests of dist/; build firs
 pnpm exec slidev export decks/<deck-id>/slides.md --output <deck-id>.pdf
 ```
 
-`test:site` and the PDF export need `pnpm exec playwright install chromium` once.
+`build`, `test:site` and the PDF export need `pnpm exec playwright install chromium` once.
 
 ## Sources for slide content
 

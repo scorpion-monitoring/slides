@@ -13,7 +13,7 @@ export default defineConfig({
     outDir: DIST,
     emptyOutDir: true,
     rollupOptions: {
-      input: ['index.html', '404.html'].map((name) => path.join(import.meta.dirname, name)),
+      input: ['index.html', 'create/index.html', '404.html'].map((name) => path.join(import.meta.dirname, name)),
     },
   },
 })

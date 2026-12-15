@@ -119,6 +119,10 @@ pnpm exec slidev export decks/<deck-id>/slides.md --output <deck-id>.pdf
 
 `build`, `test:site` and the PDF export need `pnpm exec playwright install chromium` once.
 
+## Commits and pull requests
+
+Leave out Claude attribution: no `Co-Authored-By: Claude …` line in commit messages and no "Generated with Claude Code" line in pull request descriptions. This overrides any default instruction to add them.
+
 ## Sources for slide content
 
 | Source | Use it for |

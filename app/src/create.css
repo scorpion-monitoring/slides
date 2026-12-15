@@ -26,11 +26,20 @@
   .columns {
     grid-template-columns: 1fr 1fr;
   }
+
+  /* Stays in view beside the longer list of slides. */
+  .deck {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
 }
 
 .catalogue,
 .items,
-.titles {
+.slide-images {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -54,6 +63,62 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.with-images {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.with-images > li {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.slide-images {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.slide-images a {
+  display: block;
+}
+
+.slide-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.3rem;
+}
+
+.with-images .slide-images a {
+  margin-bottom: 0.25rem;
+}
+
+/* In the deck, small images beside the titles keep the list short. */
+.items .slide-images {
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.items .slide-images li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.items .slide-images a {
+  flex: none;
+  width: 7rem;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .catalogue p {

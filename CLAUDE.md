@@ -69,6 +69,7 @@ A title must not contain `{{` or HTML tags: Slidev renders it as Markdown and Vu
 
 - It offers whole files from `slides/`, never `#n` ranges, because those point to the wrong slide after a file is reordered. Put a slide that should be selectable alone in its own file.
 - The repository comes from `SITE_REPOSITORY` (default: this one); CI sets it.
+- `scripts/lib/previews.mjs` renders the images of the shared slides with Chromium and the real theme, so `pnpm build` needs Chromium. It takes pictures of a built deck, not `slidev export`, which sometimes exported an error message instead of the diagram slide. They are cached in `.previews/`. In development they are rendered when the page is first opened; without Chromium the page shows titles only.
 - Links longer than the limit in `deck-file.js` carry only the file name, and the page asks people to paste the text.
 - `create` is therefore not allowed as a deck id.
 
@@ -115,7 +116,7 @@ SITE_BASE=/slides/ pnpm test:site           # browser tests of dist/; build firs
 pnpm exec slidev export decks/<deck-id>/slides.md --output <deck-id>.pdf
 ```
 
-`test:site` and the PDF export need `pnpm exec playwright install chromium` once.
+`build`, `test:site` and the PDF export need `pnpm exec playwright install chromium` once.
 
 ## Sources for slide content
 

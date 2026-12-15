@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parse, parseRangeString } from '@slidev/parser'
+import { load } from '@slidev/parser/fs'
 import { parse as parseYaml } from 'yaml'
 import { metadataProblems } from './deck-rules.mjs'
 import { ROOT } from './site.mjs'
@@ -106,7 +107,8 @@ export async function loadDecks(root = ROOT) {
     if (!used.has(file)) warnings.push(`${relative(file)} is not used by any deck`)
     sharedSlides.push({
       path: path.relative(sharedDir, file).split(path.sep).join('/'),
-      titles: (await read(file)).slides.map((slide) => slide.title ?? 'Untitled slide'),
+      // Slidev's loader follows imports inside the file, so there is one title per slide shown.
+      titles: (await load({ userRoot: root }, file)).slides.map((slide) => slide.title || 'Untitled slide'),
     })
   }
 

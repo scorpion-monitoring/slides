@@ -82,9 +82,9 @@ test('unused shared slides are a warning', async (t) => {
 })
 
 test('shared slides are listed with the title of every slide', async (t) => {
-  const { sharedSlides } = await load(t, { files: { 'slides/a/b.md': 'No heading\n' } })
+  const { sharedSlides } = await load(t, { files: { 'slides/a/b.md': 'No heading\n\n---\nsrc: ../two.md#2\n---\n' } })
   assert.deepEqual(sharedSlides, [
-    { path: 'a/b.md', titles: ['Untitled slide'] },
+    { path: 'a/b.md', titles: ['Untitled slide', 'Two'] },
     { path: 'two.md', titles: ['One', 'Two'] },
   ])
 })

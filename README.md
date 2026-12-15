@@ -8,6 +8,7 @@ Needs Node 24 and pnpm 10 (`corepack enable`).
 
 ```bash
 pnpm install
+pnpm exec playwright install chromium   # once; the build renders slide previews with it
 pnpm dev        # landing page; opening a deck starts it with hot reload
 pnpm check      # metadata, facet values and slide imports
 pnpm build      # whole site into dist/

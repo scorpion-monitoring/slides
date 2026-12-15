@@ -18,8 +18,10 @@ decks/<deck-id>/
 facets.yaml               allowed audience and topic values with their labels
 theme/                    placeholder Scorpion theme, used by every deck (see "Theme")
 branding/                 Scorpion colours and logos, used by the theme and the landing page
-app/                      landing page (Vue + Vite); src/search.js is the faceted search, without DOM
-scripts/                  check, build, preview; lib/decks.mjs reads and validates all decks
+app/                      landing page (Vue + Vite); src/search.js (faceted search) and
+                          src/deck-file.js (deck generator, not used by the page yet) have no DOM
+scripts/                  check, build, preview; lib/decks.mjs reads and validates all decks,
+                          lib/deck-rules.mjs has the metadata rules it shares with the landing page
 tests/                    *.test.mjs unit tests, *.site.mjs browser tests of the built site
 ```
 
@@ -58,6 +60,12 @@ event: …                       # optional, shown on the card, not a facet
 There is usually one deck per event, and all decks are in English, so neither is a facet.
 
 Audience and topic values must be listed in `facets.yaml`; `pnpm check` and the build reject others. The landing page only offers values that some deck uses.
+
+A title must not contain `{{` or HTML tags: Slidev renders it as Markdown and Vue for the slide overview, and the build breaks.
+
+### Placeholder slides
+
+`placeholder: true` in a slide's frontmatter marks a slide that someone still has to write. The deck generator creates such slides. `pnpm check` fails on them, so CI stops the pull request; `pnpm dev` and `pnpm build` accept them. Replace the slide and remove the key.
 
 ### Theme
 

@@ -4,20 +4,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parse, parseRangeString } from '@slidev/parser'
 import { parse as parseYaml } from 'yaml'
+import { metadataProblems } from './deck-rules.mjs'
 import { ROOT } from './site.mjs'
-
-export const LIST_FACETS = ['audience', 'topics']
-const REQUIRED = ['title', 'description', 'author']
-const RESERVED_IDS = ['assets'] // used by the landing page build
-
-const isDate = (text) => {
-  const date = new Date(`${text}T00:00:00Z`)
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(text) &&
-    !Number.isNaN(date.valueOf()) &&
-    date.toISOString().startsWith(text)
-  )
-}
 
 function markdownFiles(dir) {
   if (!fs.existsSync(dir)) return []
@@ -27,9 +15,14 @@ function markdownFiles(dir) {
     .map((name) => path.join(dir, name))
 }
 
-/** Returns `{ decks, facets, problems, warnings }`; decks are sorted newest first. */
+/**
+ * Returns `{ decks, facets, problems, unfinished, warnings }`; decks are sorted newest first.
+ * `unfinished` lists the slides marked `placeholder: true`. Only `pnpm check` rejects them, so that
+ * `pnpm dev` still shows a deck while someone finishes it.
+ */
 export async function loadDecks(root = ROOT) {
   const problems = []
+  const unfinished = new Set()
   const warnings = []
   const relative = (file) => path.relative(root, file)
   const facets = parseYaml(fs.readFileSync(path.join(root, 'facets.yaml'), 'utf8'))
@@ -42,7 +35,9 @@ export async function loadDecks(root = ROOT) {
 
   const used = new Set()
   async function checkImports(file, chain = [file]) {
-    for (const slide of (await read(file)).slides) {
+    for (const [index, slide] of (await read(file)).slides.entries()) {
+      if (slide.frontmatter.placeholder)
+        unfinished.add(`${relative(file)}: slide ${index + 1} of this file is a placeholder; replace it`)
       const src = slide.frontmatter.src
       if (!src) continue
       const [target, range] = String(src).split('#')
@@ -87,23 +82,9 @@ export async function loadDecks(root = ROOT) {
       continue
     }
     const meta = (await read(file)).slides[0]?.frontmatter ?? {}
-    const problem = (text) => problems.push(`${relative(file)}: ${text}`)
-
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || RESERVED_IDS.includes(id))
-      problem(`"${id}" cannot be a deck id; use lower-case words joined by hyphens`)
-    for (const key of REQUIRED)
-      if (typeof meta[key] !== 'string' || !meta[key].trim()) problem(`${key} is missing`)
     const date = meta.date instanceof Date ? meta.date.toISOString().slice(0, 10) : String(meta.date)
-    if (!isDate(date)) problem('date must be a date like 2026-12-15')
-    for (const facet of LIST_FACETS) {
-      if (!Array.isArray(meta[facet]) || meta[facet].length === 0) {
-        problem(`${facet} must be a list with at least one value`)
-        continue
-      }
-      for (const value of meta[facet])
-        if (!Object.hasOwn(facets[facet], value))
-          problem(`${facet} value "${value}" is not in facets.yaml`)
-    }
+    for (const { text } of metadataProblems(id, { ...meta, date }, facets))
+      problems.push(`${relative(file)}: ${text}`)
     await checkImports(file)
 
     decks.push({
@@ -122,10 +103,10 @@ export async function loadDecks(root = ROOT) {
     if (!used.has(file)) warnings.push(`${relative(file)} is not used by any deck`)
 
   decks.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
-  return { decks, facets, problems, warnings }
+  return { decks, facets, problems, unfinished: [...unfinished], warnings }
 }
 
-/** Like loadDecks(), but stops on any problem. */
+/** Like loadDecks(), but stops on any problem. Unfinished slides are allowed. */
 export async function loadValidDecks(root) {
   const result = await loadDecks(root)
   if (result.problems.length) throw new Error(`Invalid decks:\n  ${result.problems.join('\n  ')}`)

@@ -1,10 +1,10 @@
-// Vite plugin: provides the deck index as `virtual:decks`, and in development starts the Slidev server
+// Vite plugin: provides the decks and shared slides as `virtual:decks`, and in development starts the Slidev server
 // of a deck the first time its link is opened.
 import { spawn } from 'node:child_process'
 import net from 'node:net'
 import path from 'node:path'
 import { loadValidDecks } from '../scripts/lib/decks.mjs'
-import { ROOT } from '../scripts/lib/site.mjs'
+import { ROOT, siteRepository } from '../scripts/lib/site.mjs'
 
 const ID = 'virtual:decks'
 const RESOLVED = `\0${ID}`
@@ -52,8 +52,11 @@ export function deckIndex() {
     },
     async load(id) {
       if (id !== RESOLVED) return
-      const { decks, facets } = await loadValidDecks()
-      return `export const decks = ${JSON.stringify(decks)}\nexport const facetLabels = ${JSON.stringify(facets)}`
+      const { decks, facets, sharedSlides } = await loadValidDecks()
+      const values = { decks, facetLabels: facets, sharedSlides, repository: siteRepository() }
+      return Object.entries(values)
+        .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)}`)
+        .join('\n')
     },
     configureServer(server) {
       const sources = [path.join(ROOT, 'decks'), path.join(ROOT, 'slides'), path.join(ROOT, 'facets.yaml')]

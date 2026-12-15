@@ -2,7 +2,7 @@
 
 const LIST_FACETS = ['audience', 'topics']
 const REQUIRED = ['title', 'description', 'author']
-const RESERVED_IDS = ['assets'] // used by the landing page build
+const RESERVED_IDS = ['assets', 'create'] // used by the landing page build
 
 const isDate = (text) => {
   const date = new Date(`${text}T00:00:00Z`)

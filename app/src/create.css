@@ -1,0 +1,209 @@
+/* The "Create a deck" page; style.css has what both pages share. */
+.create {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.create h2 {
+  margin: 0 0 1rem;
+}
+
+.create h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.columns {
+  display: grid;
+  gap: 2rem;
+}
+
+.columns > div {
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.catalogue,
+.items,
+.titles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue,
+.items {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.catalogue > li,
+.items > li,
+.cover {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.6rem;
+}
+
+.catalogue > li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.catalogue p {
+  margin: 0;
+}
+
+.catalogue .button {
+  flex: none;
+  margin-left: auto;
+  padding: 0.3rem 0.9rem;
+}
+
+.catalogue .kind {
+  flex: none;
+  margin-left: auto;
+}
+
+.catalogue .kind + .button {
+  margin-left: 0;
+}
+
+.deck {
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--sc-surface);
+}
+
+.cover {
+  margin: 0 0 0.5rem;
+}
+
+.cover,
+.items > li {
+  background: var(--sc-bg);
+}
+
+.items > li.invalid {
+  border-color: var(--sc-error);
+}
+
+.item-head,
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.item-head {
+  justify-content: space-between;
+}
+
+.item-actions button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.item-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.items label {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.kind,
+.hint {
+  color: var(--sc-muted);
+  font-size: 0.85rem;
+}
+
+.cover .kind {
+  margin-right: 0.5rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.fields > div > label,
+.fields legend {
+  font-weight: 600;
+}
+
+.fields fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.hint,
+.problem {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.problem {
+  color: var(--sc-error);
+}
+
+input[aria-invalid='true']:not([type='checkbox']),
+textarea[aria-invalid='true'] {
+  border-color: var(--sc-error);
+}
+
+.create textarea {
+  resize: vertical;
+}
+
+.finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+pre {
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.4rem;
+  background: var(--sc-surface);
+  font-family: var(--sc-mono);
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

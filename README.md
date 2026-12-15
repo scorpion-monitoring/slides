@@ -14,9 +14,13 @@ pnpm build      # whole site into dist/
 pnpm preview    # serve dist/ the way GitHub Pages does
 ```
 
-Set `SITE_BASE=/slides/` for `build` and `preview` to use a path other than `/`.
+Set `SITE_BASE=/slides/` for `build` and `preview` to use a path other than `/`. Set `SITE_REPOSITORY` for `build` if **Create a deck** should propose decks in another GitHub repository.
 
 ## Add a deck
+
+Without Slidev knowledge: open **Create a deck** on the landing page, choose slides, and propose the deck on GitHub.
+
+By hand:
 
 1. Create `decks/<deck-id>/slides.md`. Copy the first block (title, description, date, author, audience, topics) from `decks/scorpion-introduction/slides.md`.
 2. Import shared slides from `slides/`. Put slides that only this deck needs in `decks/<deck-id>/custom/`.

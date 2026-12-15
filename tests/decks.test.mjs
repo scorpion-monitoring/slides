@@ -71,13 +71,22 @@ test('bad metadata is reported', async (t) => {
     assert.equal(problems.length, 1, to)
     assert.match(problems[0], message)
   }
-  assert.match((await load(t, { id: 'assets' })).problems[0], /cannot be a deck id/)
+  for (const id of ['assets', 'create'])
+    assert.match((await load(t, { id })).problems[0], /cannot be a deck id/)
 })
 
 test('unused shared slides are a warning', async (t) => {
   const { problems, warnings } = await load(t)
   assert.deepEqual(problems, [])
   assert.match(warnings[0], /slides\/two\.md is not used/)
+})
+
+test('shared slides are listed with the title of every slide', async (t) => {
+  const { sharedSlides } = await load(t, { files: { 'slides/a/b.md': 'No heading\n' } })
+  assert.deepEqual(sharedSlides, [
+    { path: 'a/b.md', titles: ['Untitled slide'] },
+    { path: 'two.md', titles: ['One', 'Two'] },
+  ])
 })
 
 test('the base path is normalised', () => {

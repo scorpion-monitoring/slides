@@ -16,7 +16,8 @@ function markdownFiles(dir) {
 }
 
 /**
- * Returns `{ decks, facets, problems, unfinished, warnings }`; decks are sorted newest first.
+ * Returns `{ decks, facets, sharedSlides, problems, unfinished, warnings }`; decks are sorted newest first.
+ * `sharedSlides` has the path below slides/ and the slide titles of each shared file.
  * `unfinished` lists the slides marked `placeholder: true`. Only `pnpm check` rejects them, so that
  * `pnpm dev` still shows a deck while someone finishes it.
  */
@@ -99,11 +100,18 @@ export async function loadDecks(root = ROOT) {
     })
   }
 
-  for (const file of markdownFiles(path.join(root, 'slides')))
+  const sharedSlides = []
+  const sharedDir = path.join(root, 'slides')
+  for (const file of markdownFiles(sharedDir).sort()) {
     if (!used.has(file)) warnings.push(`${relative(file)} is not used by any deck`)
+    sharedSlides.push({
+      path: path.relative(sharedDir, file).split(path.sep).join('/'),
+      titles: (await read(file)).slides.map((slide) => slide.title ?? 'Untitled slide'),
+    })
+  }
 
   decks.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
-  return { decks, facets, problems, unfinished: [...unfinished], warnings }
+  return { decks, facets, sharedSlides, problems, unfinished: [...unfinished], warnings }
 }
 
 /** Like loadDecks(), but stops on any problem. Unfinished slides are allowed. */

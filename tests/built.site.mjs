@@ -94,7 +94,7 @@ test('a deck is put together and handed to GitHub', async (t) => {
   await page.getByLabel('Date of the talk').fill('2026-12-15')
   await page.getByLabel('Author').fill('Tester')
   await page.getByLabel('Developers').check()
-  await page.getByLabel('Operations').check()
+  await page.getByRole('checkbox', { name: 'Operations' }).check()
   await page.reload() // the draft is kept
 
   await page.context().route('https://github.com/**', (route) => route.fulfill({ body: 'GitHub' }))

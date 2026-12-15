@@ -2,7 +2,7 @@
 theme: ../../theme
 title: Scorpion for de.NBI
 description: What Scorpion is, what de.NBI service providers need to do, and which KPIs each service category reports.
-date: 2026-12-15
+date: 2027-01-28
 author: Scorpion contributors
 audience: [service-provider, consortium]
 topics: [introduction, service-registry, kpi-submission, analytics]
@@ -28,7 +28,7 @@ src: ../../slides/intro/what-is-scorpion.md
 ---
 
 ---
-src: ../../slides/intro/how-it-works.md
+src: ../../slides/srp/overview.md
 ---
 
 ---
@@ -46,15 +46,19 @@ layout: section
 # What service providers do
 
 ---
-src: ../../slides/registry/provider-checklist.md
+src: ../../slides/srp/provider-checklist.md
+---
+
+---
+src: ../../slides/srp/who-owns-what.md
+---
+
+---
+src: ../../slides/srp/status.md
 ---
 
 ---
 src: ../../slides/registry/membership.md
----
-
----
-src: ../../slides/registry/register-service.md
 ---
 
 ---
@@ -85,6 +89,10 @@ layout: section
 
 ---
 src: ./custom/kpi-necessities.md
+---
+
+---
+src: ../../slides/srp/categories.md
 ---
 
 ---

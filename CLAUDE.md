@@ -80,7 +80,7 @@ A title must not contain `{{` or HTML tags: Slidev renders it as Markdown and Vu
 
 ### Theme
 
-The maintainer will provide a separate Scorpion theme later; `theme/` stands in until then. To keep the swap cheap, use only Slidev's built-in layout names in slides, and keep colours, fonts and logos out of slide files. The landing page does not depend on `theme/`, only on `branding/`.
+The maintainer will provide a separate Scorpion theme later; `theme/` stands in until then. To keep the swap cheap, use only Slidev's built-in layout names in slides, and keep colours, fonts and logos out of slide files. The landing page does not depend on `theme/`, only on `branding/`. The slides in `slides/denbi/` use the card classes in `theme/styles/cards.css`; a new theme must keep them.
 
 ### Deployment
 

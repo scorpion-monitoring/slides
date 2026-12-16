@@ -1,0 +1,46 @@
+/* Cards for service categories and their KPIs, used by slides/denbi/. The look comes from the earlier
+   decks in https://github.com/ipk-bit/scorpion-slides. */
+:root {
+  --denbi-cyan: #00adee;
+  --denbi-magenta: #eb008b;
+}
+
+.slidev-layout .card {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  line-height: 1.4;
+}
+
+.slidev-layout .card.denbi-category {
+  border: 2px solid;
+  border-image: linear-gradient(to top right, var(--denbi-cyan), gray, var(--denbi-magenta)) 1;
+  text-align: center;
+}
+
+.slidev-layout .card p {
+  margin: 0.4rem 0 0;
+  color: var(--sc-muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.slidev-layout .kpi-list {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  color: var(--sc-muted);
+  font-size: 1rem;
+  list-style: none;
+}
+
+.slidev-layout .kpi-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.35;
+}
+
+.slidev-layout .kpi-list li::before {
+  content: '→' / '';
+  margin-right: 0.4rem;
+}
